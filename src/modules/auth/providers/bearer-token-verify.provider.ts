@@ -8,9 +8,7 @@ import {RevokedTokenRepository} from '../../../repositories';
 import {AuthenticateErrorKeys} from '../error-keys';
 import {AuthUser} from '../models/auth-user.model';
 
-export class BearerTokenVerifyProvider
-  implements Provider<VerifyFunction.BearerFn>
-{
+export class BearerTokenVerifyProvider implements Provider<VerifyFunction.BearerFn> {
   constructor(
     @repository(RevokedTokenRepository)
     public revokedTokenRepository: RevokedTokenRepository,

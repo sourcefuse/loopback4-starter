@@ -54,7 +54,7 @@ export class UserRepository extends DefaultUserModifyCrudRepository<
         password: password,
       });
       await this.credentials(user.id).create(creds);
-    } catch (err) {
+    } catch {
       throw new HttpErrors.UnprocessableEntity('Error while hashing password');
     }
     return user;
@@ -63,7 +63,7 @@ export class UserRepository extends DefaultUserModifyCrudRepository<
   async verifyPassword(username: string, password: string): Promise<User> {
     const user = await super.findOne({where: {username}});
     const creds = user && (await this.credentials(user.id).get());
-    if (!user || user.deleted || !creds || !creds.password) {
+    if (!user || user.deleted || !creds?.password) {
       throw new HttpErrors.Unauthorized(AuthenticateErrorKeys.UserDoesNotExist);
     } else if (!(await bcrypt.compare(password, creds.password))) {
       throw new HttpErrors.Unauthorized(AuthErrorKeys.InvalidCredentials);
@@ -84,7 +84,7 @@ export class UserRepository extends DefaultUserModifyCrudRepository<
   ): Promise<User> {
     const user = await super.findOne({where: {username}});
     const creds = user && (await this.credentials(user.id).get());
-    if (!user || user.deleted || !creds || !creds.password) {
+    if (!user || user.deleted || !creds?.password) {
       throw new HttpErrors.Unauthorized(AuthenticateErrorKeys.UserDoesNotExist);
     } else if (!(await bcrypt.compare(password, creds.password))) {
       throw new HttpErrors.Unauthorized(AuthErrorKeys.WrongPassword);
