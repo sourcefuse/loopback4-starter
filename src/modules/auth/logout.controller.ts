@@ -23,7 +23,7 @@ export class LogoutController {
         throw new HttpErrors.Unauthorized(AuthErrorKeys.TokenInvalid);
       }
       await this.revokedTokens.set(token, {token});
-    } catch (err) {
+    } catch {
       throw new HttpErrors.InternalServerError(AuthErrorKeys.UnknownError);
     }
     return true;

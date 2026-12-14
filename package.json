@@ -8,7 +8,7 @@
   ],
   "main": "dist/index.js",
   "engines": {
-    "node": "^22.0.0 || ^24.0.0"
+    "node": "22 || 24 || 26"
   },
   "scripts": {
     "build": "npm run clean && lb-tsc --copy-resources",
@@ -30,7 +30,7 @@
     "migrate": "node ./dist/migrate",
     "prestart": "npm run build",
     "start": "node -r source-map-support/register .",
-    "dev": "tsc-watch -b --onSuccess \"node .\"",
+    "dev": "tsc-watch --compiler ./node_modules/@typescript/native/bin/tsc -b --onSuccess \"node .\"",
     "prepublishOnly": "npm run test",
     "db:migrate": "./node_modules/db-migrate/bin/db-migrate up --config './migrations/database.json'",
     "db:migrate:down": "./node_modules/db-migrate/bin/db-migrate down --config './migrations/database.json'",
@@ -92,16 +92,22 @@
     "winston-daily-rotate-file": "^4.7.1"
   },
   "devDependencies": {
-    "@loopback/build": "^10.1.3",
-    "@loopback/eslint-config": "^14.0.4",
-    "@loopback/testlab": "^6.1.3",
+    "@loopback/build": "^13.0.1",
+    "@loopback/eslint-config": "^17.0.0",
+    "@loopback/testlab": "^9.0.1",
     "@loopback/tslint-config": "^2.1.0",
     "@types/bcrypt": "^5.0.1",
     "@types/jsonwebtoken": "^9.0.4",
-    "@types/node": "^18.11.18",
-    "eslint": "^8.22.0",
+    "@types/node": "^22.19.0",
+    "@typescript-eslint/eslint-plugin": "~8.72.2",
+    "@typescript-eslint/parser": "~8.72.2",
+    "@typescript/native": "npm:typescript@~7.0.2",
+    "eslint": "^8.57.1",
     "source-map-support": "^0.5.21",
     "tslint": "^5.20.1",
-    "typescript": "~5.2.2"
+    "typescript": "npm:@typescript/typescript6@~6.0.2"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.1"
   }
 }

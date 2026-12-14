@@ -6,9 +6,7 @@ import {UserRepository} from '../../../repositories';
 import {AuthUser} from '../models/auth-user.model';
 import {Tenant} from '../../../models';
 
-export class LocalPasswordVerifyProvider
-  implements Provider<VerifyFunction.LocalPasswordFn>
-{
+export class LocalPasswordVerifyProvider implements Provider<VerifyFunction.LocalPasswordFn> {
   constructor(
     @repository(UserRepository)
     public userRepository: UserRepository,

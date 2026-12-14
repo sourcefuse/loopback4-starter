@@ -102,7 +102,7 @@ export class LoginController {
       return {
         code: token,
       };
-    } catch (error) {
+    } catch {
       throw new HttpErrors.InternalServerError(
         AuthErrorKeys.InvalidCredentials,
       );
@@ -138,7 +138,7 @@ export class LoginController {
         user: this.user,
       };
       return await this.createJWT(payload, this.client);
-    } catch (error) {
+    } catch {
       throw new HttpErrors.InternalServerError(
         AuthErrorKeys.InvalidCredentials,
       );
@@ -330,7 +330,7 @@ export class LoginController {
         issuer: process.env.JWT_ISSUER,
       });
       response.redirect(`${client.redirectUrl}?code=${token}`);
-    } catch (error) {
+    } catch {
       throw new HttpErrors.InternalServerError(AuthErrorKeys.UnknownError);
     }
   }
